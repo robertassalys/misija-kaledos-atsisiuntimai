@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Misija Kalėdos</title>
+<meta name="description" content="Atsisiųsk naujausią Kalėdų žaidimo „Misija Kalėdos“ versiją Android telefonui.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+  @font-face {
+    font-family: "Grandstander";
+    src: url("grandstander.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+  }
+  :root {
+    --bg1: #0b1233;
+    --bg2: #28407e;
+    --card: rgba(255, 255, 255, 0.08);
+    --card-line: rgba(255, 255, 255, 0.16);
+    --text: #f6f3ea;
+    --muted: #b9c2e0;
+    --gold: #ffd75e;
+    --red: #e2433b;
+    --red-dark: #b52d27;
+    --green: #2f9e5b;
+  }
+  * { box-sizing: border-box; }
+  html { background: linear-gradient(180deg, var(--bg1), var(--bg2)) var(--bg1); min-height: 100%; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Grandstander", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--text);
+    line-height: 1.45;
+  }
+  #snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  main {
+    position: relative;
+    z-index: 1;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 32px 16px 48px;
+  }
+  header { text-align: center; margin-bottom: 24px; }
+  header img { width: 112px; height: 112px; border-radius: 26px; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+  h1 { font-size: 2.4rem; line-height: 1.1; margin: 16px 0 4px; font-weight: 800; color: var(--gold); }
+  header p { margin: 0; color: var(--muted); font-size: 1.1rem; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--card-line);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  .latest { text-align: center; }
+  .latest .ver { font-size: 1.25rem; font-weight: 700; margin: 0; }
+  .latest .meta { color: var(--muted); margin: 2px 0 16px; }
+  .btn {
+    display: inline-block;
+    background: var(--red);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 1.35rem;
+    padding: 14px 32px;
+    border-radius: 999px;
+    box-shadow: 0 5px 0 var(--red-dark);
+    transition: transform .08s;
+  }
+  .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--red-dark); }
+  .note { color: var(--muted); font-size: .95rem; margin: 14px 0 0; }
+  h2 { font-size: 1.3rem; margin: 0 0 10px; color: var(--gold); }
+  ol { margin: 0; padding-left: 22px; }
+  ol li { margin-bottom: 6px; }
+  ul.list { list-style: none; margin: 0; padding: 0; }
+  ul.list li {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 0;
+    border-top: 1px solid var(--card-line);
+  }
+  ul.list li:first-child { border-top: 0; padding-top: 0; }
+  .list .info { flex: 1; min-width: 0; }
+  .list .name { font-weight: 700; }
+  .list .what { color: var(--muted); font-size: .95rem; overflow-wrap: anywhere; }
+  .list a {
+    color: var(--gold); font-weight: 700; text-decoration: none;
+    border: 2px solid var(--gold); border-radius: 999px; padding: 4px 14px; white-space: nowrap;
+  }
+  .badge { background: var(--green); color: #fff; font-size: .8rem; border-radius: 999px; padding: 1px 8px; margin-left: 6px; vertical-align: 2px; }
+  footer { text-align: center; color: var(--muted); font-size: .9rem; margin-top: 24px; }
+  @media (prefers-reduced-motion: reduce) { #snow { display: none; } }
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<main>
+  <header>
+    <img src="icon.svg" alt="Misija Kalėdos piktograma">
+    <h1>Misija Kalėdos</h1>
+    <p>Kalėdų žaidimas Android telefonams</p>
+  </header>
+
+  <section class="card latest">
+    <p class="ver" id="latest-ver">Naujausia versija</p>
+    <p class="meta" id="latest-meta">&nbsp;</p>
+    <a class="btn" id="latest-btn" href="#">Atsisiųsti žaidimą</a>
+    <p class="note">Žaidimas nemokamas, be reklamų ir pirkinių. Tinka Android telefonams.</p>
+  </section>
+
+  <section class="card">
+    <h2>Kaip įsidiegti</h2>
+    <ol>
+      <li>Telefone paspausk mygtuką <b>„Atsisiųsti žaidimą“</b>.</li>
+      <li>Kai failas atsisiųs, atidaryk jį (pranešimuose arba „Atsisiuntimuose“).</li>
+      <li>Jei telefonas paklaus, leisk diegti programas iš šios naršyklės ar failų tvarkyklės.</li>
+      <li>Paspausk <b>„Įdiegti“</b>. Naują versiją galima diegti ant senos, pažanga išliks.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>Visos versijos</h2>
+    <ul class="list" id="list"><li><span class="info what">Kraunama…</span></li></ul>
+  </section>
+
+  <footer>Sukurta šeimoje kartu su vaikais ✨</footer>
+</main>
+
+<script>
+  // Saugykla, kurioje skelbiami APK failai. Kai puslapis atidaromas per
+  // savininkas.github.io/saugykla, ji nustatoma iš adreso.
+  var REPO = "robertassalys/misija-kaledos-atsisiuntimai";
+  var APK = "misija-kaledos.apk";
+  (function () {
+    var m = location.hostname.match(/^([^.]+)\.github\.io$/i);
+    var p = location.pathname.split("/").filter(Boolean)[0];
+    if (m && p) REPO = m[1] + "/" + p;
+  })();
+
+  var fallback = "https://github.com/" + REPO + "/releases/latest/download/" + APK;
+  document.getElementById("latest-btn").href = fallback;
+
+  var months = ["sausio", "vasario", "kovo", "balandžio", "gegužės", "birželio",
+    "liepos", "rugpjūčio", "rugsėjo", "spalio", "lapkričio", "gruodžio"];
+  function fmtDate(iso) {
+    var d = new Date(iso);
+    var hh = String(d.getHours()).padStart(2, "0");
+    var mm = String(d.getMinutes()).padStart(2, "0");
+    return months[d.getMonth()] + " " + d.getDate() + " d., " + hh + ":" + mm;
+  }
+  function verName(r) {
+    var n = (r.tag_name || "").replace(/^build-/, "");
+    return n ? "Versija " + n : (r.name || r.tag_name);
+  }
+  function whatChanged(r) {
+    var body = (r.body || "").trim().split("\n")[0];
+    return body.replace(/^Pakeitimas:\s*/, "");
+  }
+  function apkOf(r) {
+    var a = (r.assets || []).filter(function (x) { return /\.apk$/i.test(x.name); })[0];
+    return a ? { url: a.browser_download_url, mb: (a.size / 1048576).toFixed(0) } : null;
+  }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  fetch("https://api.github.com/repos/" + REPO + "/releases?per_page=15")
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (rels) {
+      rels = rels.filter(function (r) { return !r.draft && apkOf(r); });
+      var list = document.getElementById("list");
+      list.textContent = "";
+      if (!rels.length) {
+        list.appendChild(el("li", "what", "Versijų dar nėra."));
+        return;
+      }
+      var first = rels[0], fa = apkOf(first);
+      document.getElementById("latest-ver").textContent = "Naujausia: " + verName(first);
+      document.getElementById("latest-meta").textContent = fmtDate(first.published_at) + " · " + fa.mb + " MB";
+      document.getElementById("latest-btn").href = fa.url;
+
+      rels.forEach(function (r, i) {
+        var a = apkOf(r);
+        var li = el("li");
+        var info = el("div", "info");
+        var name = el("div", "name", verName(r));
+        if (i === 0) name.appendChild(el("span", "badge", "naujausia"));
+        info.appendChild(name);
+        var what = whatChanged(r);
+        info.appendChild(el("div", "what", fmtDate(r.published_at) + (what ? " · " + what : "")));
+        var link = el("a", null, "Atsisiųsti");
+        link.href = a.url;
+        li.appendChild(info);
+        li.appendChild(link);
+        list.appendChild(li);
+      });
+    })
+    .catch(function () {
+      var list = document.getElementById("list");
+      list.textContent = "";
+      var li = el("li", "what");
+      li.appendChild(document.createTextNode("Sąrašo įkelti nepavyko. "));
+      var a = el("a", null, "Visos versijos GitHub");
+      a.href = "https://github.com/" + REPO + "/releases";
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+
+  // Snaigės fone
+  (function () {
+    var c = document.getElementById("snow"), ctx = c.getContext("2d"), flakes = [];
+    function size() { c.width = innerWidth; c.height = innerHeight; }
+    size(); addEventListener("resize", size);
+    for (var i = 0; i < 60; i++) flakes.push({ x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2.5, s: .2 + Math.random() * .6 });
+    (function tick() {
+      ctx.clearRect(0, 0, c.width, c.height);
+      ctx.fillStyle = "rgba(255,255,255,.75)";
+      flakes.forEach(function (f) {
+        f.y += f.s / c.height * 2; f.x += Math.sin(f.y * 20) * .0004;
+        if (f.y > 1) { f.y = 0; f.x = Math.random(); }
+        ctx.beginPath(); ctx.arc(f.x * c.width, f.y * c.height, f.r, 0, 6.283); ctx.fill();
+      });
+      requestAnimationFrame(tick);
+    })();
+  })();
+</script>
+</body>
+</html>
